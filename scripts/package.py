@@ -114,7 +114,7 @@ def build_release(output):
         for path, data in files.items()
         if path.is_relative_to(SKILLS)
     }
-    skills.update({path: files[path] for path in NOTICES if path in files})
+    skills.update({Path("index") / path: files[path] for path in NOTICES if path in files})
     source = {Path("traits") / path: data for path, data in files.items()}
 
     destination = output / f"traits-{version}"

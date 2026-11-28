@@ -13,6 +13,19 @@ breaks it is tolerated until a change touches its file. `audit` lists that code
 and the order of pull requests that would bring it into line. The one that
 fixes a trait's last break sets `existing: aligned` in its file.
 
+## Onboard a contributor
+
+Use `architect` when someone wants to learn the codebase or has
+opinions about its conventions but hasn't put them into words yet. Start
+with their next change or something they often explain in review.
+
+For a CLI change, the architect might open a command that takes an output
+stream and ask whether a reviewer would accept a direct call to `print()`.
+The answer might be that tests supply their own stream, or that either form
+is fine. The architect follows up on the person's answer and uses
+`propose` to draft a supported convention. A preference that the
+project has yet to try stays in the conversation with a suggested first use.
+
 ## Write a trait
 
 1. Pick a recurring pattern and check where it applies in the code.
@@ -53,6 +66,7 @@ list of pull requests with a title for each. Run it again after each one.
 | Command | Use it to |
 | --- | --- |
 | `/traits:setup` | Adopt traits on a project, with a guide to the terms. |
+| `/traits:architect` | Walk through a contributor's first change and draw out conventions worth proposing. |
 | `/traits:derive` | Turn patterns in the code, and rules already written down, into traits. |
 | `/traits:audit` | Report where the code follows each trait and plan the rest. |
 | `/traits:check` | Review a diff against the applicable traits. |
