@@ -19,12 +19,23 @@ Use `architect` when someone wants to learn the codebase or has
 opinions about its conventions but hasn't put them into words yet. Start
 with their next change or something they often explain in review.
 
-For a CLI change, the architect might open a command that takes an output
-stream and ask whether a reviewer would accept a direct call to `print()`.
-The answer might be that tests supply their own stream, or that either form
-is fine. The architect follows up on the person's answer and uses
-`propose` to draft a supported convention. A preference that the
-project has yet to try stays in the conversation with a suggested first use.
+For a workflow change, `architect` reads the task and the tasks it depends
+on. If one task writes a file that another reads, it opens both implementations
+and asks about the conventions they share.
+
+A project may also describe a **journey** in `journeys/<slug>.md`: what a
+person or service observes from a trigger to an outcome. For example, a buyer
+retries a purchase after losing the confirmation and receives the original
+receipt. Requiring each payment adapter to pass the stored purchase key is a
+coding convention that helps achieve that outcome. The architect can help
+turn that convention into a trait. Journey files are optional.
+
+Expect one question at a time. The architect asks what you would accept in
+review, where that answer applies, how you would handle a counterexample,
+and why the distinction matters. You can leave a choice open, skip it, or
+stop. Agreed conventions go to `propose`. If you want to adopt a convention
+before any code follows it, `propose` can write it without a Pattern section.
+Existing code can be brought into line separately.
 
 ## Write a trait
 
