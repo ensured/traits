@@ -12,7 +12,7 @@
 
 Ask contributors and coding agents to read the index before changing code and
 open each trait whose `when` field applies. Update or retire a trait when its
-rationale changes. See the [file format](../skills/trait-index/SPEC.md) and
+rationale changes. See the [file format](../plugins/traits/skills/trait-index/SPEC.md) and
 [worked examples](../examples/README.md).
 
 ## Review a change

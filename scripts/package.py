@@ -11,14 +11,17 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = Path("scripts/release-files.txt")
-GENERATOR = Path("skills/trait-index/generate.sh")
-PLUGIN_MANIFEST = Path(".claude-plugin/plugin.json")
+GENERATOR = Path("tools/generate-index.sh")
+PLUGIN = Path("plugins/traits")
+SKILLS = PLUGIN / "skills"
+PLUGIN_MANIFEST = PLUGIN / ".claude-plugin/plugin.json"
 SOURCE_ONLY = {Path(".gitignore"), Path("scripts/package.py"), INVENTORY}
 NOTICES = {Path("LICENSE"), Path("NOTICE")}
 REQUIRED = SOURCE_ONLY | {
     GENERATOR,
-    GENERATOR.with_name("SPEC.md"),
+    SKILLS / "trait-index/SPEC.md",
     PLUGIN_MANIFEST,
+    PLUGIN / "README.md",
     Path(".claude-plugin/marketplace.json"),
     Path("README.md"),
 }
@@ -101,11 +104,15 @@ def build_release(output):
     if not isinstance(version, str) or not re.fullmatch(r"[0-9][0-9A-Za-z.+-]*", version):
         raise ValueError("Plugin version must be safe to use in a filename")
 
-    plugin = {path: data for path, data in files.items() if path not in SOURCE_ONLY}
-    skills = {
-        path.relative_to("skills"): data
+    plugin = {
+        path.relative_to(PLUGIN): data
         for path, data in files.items()
-        if path.parts[:1] == ("skills",)
+        if path.is_relative_to(PLUGIN)
+    }
+    skills = {
+        path.relative_to(SKILLS): data
+        for path, data in files.items()
+        if path.is_relative_to(SKILLS)
     }
     skills.update({path: files[path] for path in NOTICES if path in files})
     source = {Path("traits") / path: data for path, data in files.items()}
