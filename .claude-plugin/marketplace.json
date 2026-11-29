@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "traits",
-      "source": "./",
+      "source": "./plugins/traits",
       "description": "Document recurring code patterns and review changes against them."
     }
   ]

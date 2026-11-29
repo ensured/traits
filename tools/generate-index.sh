@@ -10,12 +10,12 @@ if (( $# > 1 )) || [[ $# == 1 && $1 != --check-spec ]]; then
     exit 2
 fi
 
-SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 TRAITS="$ROOT/traits"
 INDEX="$TRAITS/README.md"
 SPEC="$TRAITS/SPEC.md"
-BUNDLED_SPEC="$SKILL_DIR/SPEC.md"
+BUNDLED_SPEC="$SCRIPT_DIR/../plugins/traits/skills/trait-index/SPEC.md"
 
 if [[ -L "$TRAITS" || ( -e "$TRAITS" && ! -d "$TRAITS" ) ]]; then
     printf 'Expected a directory inside the project at %s\n' "$TRAITS" >&2

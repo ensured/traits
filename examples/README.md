@@ -5,7 +5,7 @@ records, its CLI offers maintenance commands, and scheduled Airflow jobs refresh
 catalog data. The examples illustrate how the trait format captures recurring
 patterns across those areas.
 
-Use the [trait specification](../skills/trait-index/SPEC.md) for the file format.
+Use the [trait specification](../plugins/traits/skills/trait-index/SPEC.md) for the file format.
 In your own project, take each pattern from the code it describes.
 
 | Trait | Description | When |

@@ -7,9 +7,10 @@ python3 scripts/package.py
 ```
 
 The complete release appears in `dist/traits-<version>/`. It contains the
-plugin, standalone skills, and source ZIPs. The version comes from
-`.claude-plugin/plugin.json`. Extract the source ZIP to rebuild from the same
-inputs.
+plugin, standalone skills, and source ZIPs. The plugin ZIP holds the contents
+of `plugins/traits/`, the folder submitted to the plugin directory. The version
+comes from `plugins/traits/.claude-plugin/plugin.json`. Extract the source ZIP
+to rebuild from the same inputs.
 
 For a release, bump the plugin version so Claude Code can pick up the change.
 Build from the commit you plan to tag, push that commit and the matching
