@@ -1,5 +1,5 @@
 ---
-name: trait-check
+name: check
 description: Check a diff against the traits at its comparison base. Use before asking for review, when reviewing a change, or when asked whether code follows the project's traits.
 argument-hint: "[pull request number | Git range | diff file [--base <ref>]]"
 ---
@@ -49,16 +49,21 @@ explicitly.
 
 List the direct children of `traits/` in the base tree and read each trait's
 frontmatter from its committed file. Use regular Markdown files other than
-`README.md` and `SPEC.md`. With local Git, list entries with
+`README.md`, `SPEC.md` and `AUDIT.md`. With local Git, list entries with
 `git ls-tree --full-tree -r <base> -- traits/` and read files with
 `git show <base>:traits/<slug>.md`. Treat a committed index as a navigation aid.
 Use the base tree even for a working-tree review.
 
 Read the format marker from the base's `traits/SPEC.md` as a regular file.
 The marker `<!-- traits-format: 1 -->`, an unmarked spec, and an absent spec
-all use format 1. If the spec is unreadable or declares an unsupported or
-invalid format, report the problem and withhold trait verdicts. If the base
-contains no trait files, report that and suggest `trait-derive` for adoption.
+all use format 1. Formats 1 and 2 are supported, and are read the same way. If
+the spec is unreadable or declares an unsupported or invalid format, report the
+problem and withhold trait verdicts. If the base contains no trait files, report
+that and suggest `setup` for adoption.
+
+Note each trait's `existing` field. With `existing: aligned`, all code is
+expected to follow the trait. Without it, code that predates the trait is
+tolerated until touched (step 4).
 
 Use each trait's `when` to decide whether the change does that activity. Using
 something already in the code counts. For example, calling an existing client
@@ -68,9 +73,10 @@ and any whose scope is unclear.
 `paths` says where a pattern usually lives. It is not a filter: code that does a
 trait's activity somewhere outside its paths is often the violation.
 
-## 3. Judge each one
+## 3. Judge what the change wrote
 
-Hold the change to what the trait states in its description and opening paragraph, and
+These verdicts are for the lines the change adds or edits. Hold the change to what the
+trait states in its description and opening paragraph, and
 to nothing more. Read the Pattern for the shape and the Exceptions for what is allowed.
 
 | Verdict | Meaning |
@@ -85,7 +91,7 @@ being read, and an unclear verdict tells the team which trait needs tightening.
 
 An Exceptions section states a condition. If the change meets the condition, it is
 Excepted, even when the section also names existing examples and this is not one of
-them. Report the trait as stale (step 4) so the list gets updated.
+them. Report the trait as stale (step 5) so the list gets updated.
 
 Use `check.test` as a test identifier for the project's normal test runner. Run
 the test only when the checkout matches the change and its code and test runner
@@ -94,7 +100,27 @@ verifies `check.covers` before using a pass as evidence. Judge the rest by readi
 When execution is unavailable or the code is untrusted, say "check not run" and
 judge by reading. Report a test that no longer exists as a stale check.
 
-## 4. Report
+## 4. Look at what the change touched but did not write
+
+For every file the change edits, read the rest of the file at the head and look for
+code that breaks an applicable trait and that the change did not add or edit. Compare
+with the base when it is unclear which lines the change wrote.
+
+| The trait | What the old break is |
+|---|---|
+| Has no `existing` field | A **reminder**. The code is tolerated, and the author is in the file now, which is the cheapest moment to fix it |
+| Says `existing: aligned` | A **stale trait**. The trait claims all code follows it and this code does not. Report it under stale traits and suggest `audit` |
+
+A reminder never counts against the change. A change that leaves every reminder
+untouched still passes. A change that fixes one has done something worth saying.
+
+- Keep to files the change edits. Do not go looking through the rest of the repository;
+  that is what `audit` is for.
+- A line the change moved without altering is still old code.
+- If the change edits a line that breaks a trait and leaves it breaking, that is a
+  Break, not a reminder: the author touched it.
+
+## 5. Report
 
 State the comparison base commit and the head commit or working-tree scope.
 Cite line numbers from the changed file. List findings in this order.
@@ -102,15 +128,22 @@ Cite line numbers from the changed file. List findings in this order.
 1. **Breaks**, each with file, line, the trait's slug and the fix the trait implies.
    When the same lines break two traits, report them together with one fix.
 2. **Unclear**, each with the question that would settle it.
-3. **Stale traits**: trait text this change makes out of date, such as an exception
-   list that no longer names every case, or a `check` that no longer exists.
-4. **Proposed trait changes**: additions, edits and deletions in `traits/`, including
-   changes to the spec. Omit generated index changes. These proposals have no bearing
-   on the current verdict.
-5. **Uncovered**: anything in the diff that sets a new shape no trait describes, such
+3. **Reminders**: old code in the files this change edits that breaks a tolerated
+   trait. Group them by trait, one line per file, with the first line number, how many
+   places, and the fix the trait implies. Open the section by saying that none of it
+   holds the change up. If the change fixed any, list those first as **Brought into
+   line**. If a trait now has no breaks left in the files you read, say that `audit` can
+   confirm whether it is ready for `existing: aligned`.
+4. **Stale traits**: trait text this change makes out of date, such as an exception
+   list that no longer names every case, a `check` that no longer exists, or a trait
+   marked `existing: aligned` that old code in an edited file still breaks.
+5. **Proposed trait changes**: additions, edits and deletions in `traits/`, including
+   changes to the spec. Omit generated index and audit changes. These proposals have no
+   bearing on the current verdict.
+6. **Uncovered**: anything in the diff that sets a new shape no trait describes, such
    as a new kind of module or a second way of doing something the code does one way.
-   Leave out anything too small to recur. These are candidates for `trait-propose`.
-6. **Follows** and **Excepted**, as a list of slugs with a few words each.
+   Leave out anything too small to recur. These are candidates for `propose`.
+7. **Follows** and **Excepted**, as a list of slugs with a few words each.
 
 Do not list the traits that did not apply.
 

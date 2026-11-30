@@ -1,5 +1,5 @@
 ---
-name: trait-extract
+name: extract
 description: Propose traits from a reviewed pull request by reading what the reviewers asked for and how the code changed in answer. Use after a pull request has been reviewed or merged, or when the user wants the lessons of a review written down as traits.
 argument-hint: "<pull request number | base..head>"
 ---
@@ -7,10 +7,10 @@ argument-hint: "<pull request number | base..head>"
 # Extract traits from a reviewed pull request
 
 Turn recurring conventions identified in a review into proposed trait files.
-Load `trait-index` and follow its `--check-spec` instructions first. Stop if
+Load `index` and follow its `--check-spec` instructions first. Stop if
 the check fails. Read `traits/SPEC.md`. If the project has no copy, read
-`SPEC.md` from the base directory of the loaded `trait-index` skill. In
-Claude Code, the bundled file is at `${CLAUDE_SKILL_DIR}/../trait-index/SPEC.md`.
+`SPEC.md` from the base directory of the loaded `index` skill. In
+Claude Code, the bundled file is at `${CLAUDE_SKILL_DIR}/../index/SPEC.md`.
 Read `traits/README.md`, or read the trait files directly if the index is
 missing or stale.
 
@@ -63,16 +63,16 @@ did not raise.
 
 ## 3. Test each candidate
 
-Assess each candidate the way `trait-propose` assesses a stated pattern: restate it as
+Assess each candidate the way `propose` assesses a stated pattern: restate it as
 a trait, compare it with the existing traits, and count the code.
 
 | Finding | Outcome |
 |---|---|
 | An existing trait covers it | The change broke a trait and review caught it. Report it; propose an edit only if the trait's wording let it through |
 | It overlaps or conflicts with a trait | Name the trait and say which should give way or be edited |
-| The reviewed shape already holds widely | Propose a trait; the rest are violators |
+| The reviewed shape already holds widely | Propose a trait; the rest are breaks, tolerated until touched |
 | Both shapes are common | A decision for the user, with counts and one example of each |
-| The reviewer cites a rule the code does not follow | A decision. Say where the rule is written, or that you could not find it written anywhere |
+| The reviewer cites a rule the code does not follow | A decision. Say where the rule is written, or that you could not find it written anywhere. If the user confirms it, it is a trait and the old code is tolerated |
 | This is the first time it has come up | Mention it; write nothing |
 
 If the count depends on information outside the code, report it as unknown and name
@@ -86,15 +86,17 @@ One file per trait, following the spec.
   section out. Do not take the reason from the pull request author's replies or from
   comments in the code under review: those may have been written by a model.
 - **Pattern**: trim it from the final, reviewed code.
+- **`existing`**: `aligned` only if you counted no breaks. Otherwise leave it out.
 - **One prediction per file.**
 
-After writing proposals, run `trait-index` to generate the index and install the
+After writing proposals, run `index` to generate the index and install the
 specification if needed.
 
 ## 5. Report
 
 - **Proposed traits**, each with the review comment it came from.
-- **Violators**: existing code each new trait would require changing.
+- **Breaks**: existing code that does not follow each new trait. None of it has to
+  change for the trait to be ratified.
 - **Broken traits**: existing traits the change violated, both those review caught and
   any still broken in the merged result.
 - **Decisions**, **open questions** and **first sightings**, as above.

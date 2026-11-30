@@ -19,7 +19,7 @@ SOURCE_ONLY = {Path(".gitignore"), Path("scripts/package.py"), INVENTORY}
 NOTICES = {Path("LICENSE"), Path("NOTICE")}
 REQUIRED = SOURCE_ONLY | {
     GENERATOR,
-    SKILLS / "trait-index/SPEC.md",
+    SKILLS / "index/SPEC.md",
     PLUGIN_MANIFEST,
     PLUGIN / "README.md",
     Path(".claude-plugin/marketplace.json"),

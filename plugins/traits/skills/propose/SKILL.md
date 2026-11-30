@@ -1,5 +1,5 @@
 ---
-name: trait-propose
+name: propose
 description: Turn a pattern a person has stated into a proposed trait, after checking how it fits the existing traits and how far the code already follows it. Use when the user says "we always", "we never", "this should be a rule" or "make this a trait", or names a convention they want written down.
 argument-hint: "<the pattern, in a sentence>"
 ---
@@ -7,10 +7,10 @@ argument-hint: "<the pattern, in a sentence>"
 # Propose a trait from a stated pattern
 
 Compare the stated convention with the project's traits and code before writing
-a proposal. Load `trait-index` and follow its `--check-spec` instructions first.
+a proposal. Load `index` and follow its `--check-spec` instructions first.
 Stop if the check fails. Read `traits/SPEC.md`. If the project has no copy,
-read `SPEC.md` from the base directory of the loaded `trait-index` skill.
-In Claude Code, the bundled file is at `${CLAUDE_SKILL_DIR}/../trait-index/SPEC.md`.
+read `SPEC.md` from the base directory of the loaded `index` skill.
+In Claude Code, the bundled file is at `${CLAUDE_SKILL_DIR}/../index/SPEC.md`.
 Read `traits/README.md`, or read the trait files directly if the index is
 missing or stale.
 
@@ -58,15 +58,17 @@ dozens of sites, open a sample and mark the counts as approximate.
 
 | Finding | What it means |
 |---|---|
-| Holds everywhere, or bar a few | A trait. The few are violators |
+| Holds everywhere | A trait, already aligned |
+| Holds bar a few, or for a clear majority | A trait. The rest are breaks, tolerated until touched |
 | Holds, but one detail of it varies | A trait with a decision inside it. Settle the detail before choosing a pattern |
-| Split between variants | A decision. There may be more than two variants |
-| The code mostly does the opposite | The statement is a wish. Say so, and what adopting it would cost |
-| Nothing in the code does this yet | Too early. There is no pattern to describe and no code to take one from |
-| Already a trait, and some code breaks it | Either the code is fixed or the trait gains an exception. If the departure looks deliberate, say so |
+| Split evenly between variants | A decision. There may be more than two variants |
+| The code mostly does the opposite | The statement is a wish, and still a trait if the user wants it: new code follows it and the old code is tolerated. Say how much code that is |
+| Nothing in the code does this yet | A trait with no Pattern, if the user wants the rule now. Say there is no code to take one from |
+| Already a trait, and some code breaks it | Tolerated code if it predates the trait. Otherwise it got past review: either the code is fixed or the trait gains an exception. If the departure looks deliberate, say so |
 
-The cost of a choice includes its callers. Changing which exception a function raises
-also changes every place that catches it.
+Adopting the trait asks nothing of the existing code. Bringing that code into line is
+separate work, and it has a cost that includes its callers: changing which exception a
+function raises also changes every place that catches it.
 
 ## 4. Give the feedback
 
@@ -74,7 +76,7 @@ Before writing anything, tell the user in a few lines:
 
 - the trait as you would word it, and the scope you assumed;
 - how it fits the existing traits;
-- how far the code follows it, with the violators listed in one line;
+- how far the code follows it, with the breaks listed in one line;
 - for each choice they need to make, the options, what each costs and which you
   recommend.
 
@@ -88,8 +90,14 @@ One file in `traits/`, following the spec.
 
 - **Why**: the user's own reason if they gave one. Ask for it if they did not; leave the
   section out if they have none.
-- **Pattern**: trimmed from real code that follows the trait, never composed.
+- **Pattern**: trimmed from real code that follows the trait, never composed. Leave it
+  out if no code follows the trait yet.
+- **`existing`**: `aligned` only if you counted no breaks. Otherwise leave it out.
 - **`check`**: only for a test that already exists.
 
-Run `trait-index` to generate the index and install the specification if needed.
-Report the file written and the departures to address before ratification.
+If the rule was written in the agent instructions or contributor documentation, remove
+it from there once the trait says it, as `derive` does, so it lives in one place.
+
+Run `index` to generate the index and install the specification if needed.
+Report the file written and how many places break it. The trait can be ratified as it
+is; `audit` puts the breaks in order.
