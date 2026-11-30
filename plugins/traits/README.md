@@ -10,14 +10,18 @@ In Claude Code 2.1.275 or later, run this in a session.
 /plugin install traits --marketplace ensured/traits
 ```
 
+Then run `/traits:setup` in your project.
+
 | Skill | Use it to |
 | --- | --- |
-| `trait-derive` | Find recurring patterns in an area of the codebase. |
-| `trait-capture` | Turn feedback about how code should be written into a proposal. |
-| `trait-propose` | Check and draft a trait for a pattern you describe. |
-| `trait-extract` | Find recurring conventions that surfaced in a code review. |
-| `trait-check` | Review a diff against the applicable traits. |
-| `trait-index` | Refresh the trait index and set up `traits/` on first use. |
+| `setup` | Adopt traits on a project in one command, with a guide to the terms. |
+| `derive` | Turn patterns in the code, and rules already written down, into traits. |
+| `audit` | Report where the code follows each trait and plan the rest. |
+| `check` | Review a diff against the applicable traits. |
+| `capture` | Turn feedback about how code should be written into a proposal. |
+| `propose` | Check and draft a trait for a pattern you describe. |
+| `extract` | Find recurring conventions that surfaced in a code review. |
+| `index` | Refresh the trait index. |
 
-The trait file format is in [SPEC.md](skills/trait-index/SPEC.md). Documentation
+The trait file format is in [SPEC.md](skills/index/SPEC.md). Documentation
 and worked examples are at https://github.com/ensured/traits.
