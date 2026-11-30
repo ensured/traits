@@ -2,6 +2,7 @@
 description: "Catalog maintenance DAGs bracket writes with lock setup and teardown tasks"
 when: "Adding or rewiring an Airflow DAG that makes a bulk catalog change"
 paths: dags/**
+existing: aligned
 ---
 
 The acquisition and release tasks use the same lock key. The lock service

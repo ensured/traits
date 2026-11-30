@@ -1,5 +1,5 @@
 ---
-name: trait-capture
+name: capture
 description: Capture the reasoning when the user steers how code is written, so the preference is remembered as a trait instead of being lost at the end of the session. Use whenever the user corrects, redirects or rejects the shape of code you wrote or proposed, for example "not like that", "put it there instead", "we don't do it that way here", "use X for this", even if they never mention traits.
 ---
 
@@ -34,7 +34,7 @@ documentation. Read the trait files directly if their index is missing or stale.
 |---|---|
 | A trait covers it | Point to the existing trait |
 | A trait covers part of it | Say which, and offer to tighten its wording to cover the rest. That offer is your one question |
-| It is written somewhere other than `traits/` | Say where, in one line. Ask nothing. Keep any caveat written there |
+| It is written somewhere other than `traits/` | Say where, in one line, and that a rule about the shape of code belongs in a trait. Offer to move it with `propose`, keeping any caveat written there. That offer is your one question |
 | Nothing covers it | Carry on to step 4 |
 
 ## 4. Collect the reasoning
@@ -55,9 +55,9 @@ Asking has a cost, so keep it low:
 - **Drop the proposal if they describe a one-off or leave the question unanswered.**
 - **Record the reason in their words.** Do not improve it or add to it.
 
-## 5. Hand over to trait-propose
+## 5. Hand over to propose
 
-With the pattern and the reason in hand, follow the `trait-propose` skill: check how the
+With the pattern and the reason in hand, follow the `propose` skill: check how the
 pattern fits the existing traits and how far the code already follows it, give that
 feedback, and write the proposed file with the user's reason as its Why.
 
