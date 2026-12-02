@@ -36,6 +36,8 @@ examples/unseen-is-not-found.md
 plugins/traits/.claude-plugin/plugin.json
 plugins/traits/LICENSE
 plugins/traits/README.md
+plugins/traits/skills/architect/SKILL.md
+plugins/traits/skills/architect/inspection.md
 plugins/traits/skills/audit/SKILL.md
 plugins/traits/skills/capture/SKILL.md
 plugins/traits/skills/check/SKILL.md

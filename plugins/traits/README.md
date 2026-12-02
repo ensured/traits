@@ -15,6 +15,7 @@ Then run `/traits:setup` in your project.
 | Skill | Use it to |
 | --- | --- |
 | `setup` | Adopt traits on a project in one command, with a guide to the terms. |
+| `architect` | Walk through a contributor's first change and draw out conventions worth proposing. |
 | `derive` | Turn patterns in the code, and rules already written down, into traits. |
 | `audit` | Report where the code follows each trait and plan the rest. |
 | `check` | Review a diff against the applicable traits. |
